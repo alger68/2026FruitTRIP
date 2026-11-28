@@ -403,11 +403,12 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
   <div class="wrap share-grid">
     <div class="reveal">
       <div class="sh"><span class="no">07</span><span class="en">Share</span><h2>分享給朋友</h2>
-        <p>小店沒有廣告預算，每一次分享都是最大的支持。傳到家族、公司或社區群組，讓更多人吃到好水果。</p></div>
+        <p>小店沒有廣告預算，每一次分享都是最大的支持。傳到家族、公司或社區群組，或在 Google 留下一則評論，讓附近的人更容易找到我們。</p></div>
       <div class="share-btns">
         <button class="btn solid" id="nativeShare">分享</button>
         <a class="btn" id="shareLine" target="_blank" rel="noopener" href="#">LINE</a>
         <a class="btn" id="shareFb" target="_blank" rel="noopener" href="#">Facebook</a>
+        <a class="btn js-gmaps" target="_blank" rel="noopener" href="#">★ Google 評論</a>
         <button class="btn" id="copyLink">複製連結</button>
       </div>
     </div>
@@ -425,10 +426,11 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
     <div class="visit">
       <div class="info reveal">
         <table>
-          <tr><th>地址</th><td><span id="addr"></span><br><a class="arrow" id="navBtn" target="_blank" rel="noopener" href="#" style="font-size:13px;color:var(--plum)">Google 地圖導航&nbsp;</a></td></tr>
+          <tr><th>地址</th><td><span id="addr"></span><br><a class="arrow" id="navBtn" target="_blank" rel="noopener" href="#" style="font-size:13px;color:var(--plum)">Google 地圖・導航&nbsp;</a></td></tr>
           <tr><th>電話</th><td><a class="js-tel" href="#visit" id="tel"></a></td></tr>
           <tr><th>營業時間</th><td><table class="hours" id="hours"></table></td></tr>
           <tr><th>聯絡</th><td class="socials" id="socials"></td></tr>
+          <tr><th>評論</th><td><a class="btn btn-ink btn-sm js-gmaps" target="_blank" rel="noopener" href="#">在 Google 看評論・留下評論</a></td></tr>
         </table>
       </div>
       <div class="map reveal" id="map"></div>
@@ -459,6 +461,7 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
 const STORE = {
   name: '百香果水果店',
   address: '新北市永和區文化路39號',
+  googleMaps: 'https://maps.app.goo.gl/fpBgxfCud25j7X61A', // Google 商家分享連結
   phone: '',          // 例如：'02-2921-xxxx'
   lineId: '',         // LINE 官方帳號 ID，例如：'@abc1234'
   facebook: '',       // 粉絲專頁完整網址
@@ -569,7 +572,8 @@ function fillStore() {
   $('#addr').textContent = STORE.address || '（地址待補）';
   $('#tel').textContent = STORE.phone || '（電話待補）';
   $('#footAddr').textContent = STORE.address;
-  $('#navBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(STORE.name + ' ' + STORE.address);
+  const gmaps = STORE.googleMaps || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(STORE.name + ' ' + STORE.address);
+  $('#navBtn').href = gmaps; $$('.js-gmaps').forEach(a => a.href = gmaps);
   $('#map').innerHTML = STORE.address ? `<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${esc(STORE.name)} 地圖" src="https://www.google.com/maps?q=${encodeURIComponent(STORE.address + ' ' + STORE.name)}&output=embed"></iframe>` : '';
 
   const soc = [STORE.lineId && `<a href="${lineUrl}" target="_blank" rel="noopener">LINE ${esc(STORE.lineId)}</a>`,
@@ -609,7 +613,7 @@ function fillStore() {
   const ld = {'@context':'https://schema.org','@type':'GroceryStore',name:STORE.name,url:PAGE_URL,
     address:{'@type':'PostalAddress',streetAddress:'文化路39號',addressLocality:'永和區',addressRegion:'新北市',addressCountry:'TW'}};
   if (STORE.phone) ld.telephone = STORE.phone;
-  const same = [fbUrl, igUrl].filter(Boolean); if (same.length) ld.sameAs = same;
+  const same = [STORE.googleMaps, fbUrl, igUrl].filter(Boolean); if (same.length) ld.sameAs = same;
   if (STORE.hours) ld.openingHoursSpecification = Object.entries(STORE.hours).filter(([,v])=>v).map(([k,v])=>({'@type':'OpeningHoursSpecification',dayOfWeek:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][k],opens:v[0],closes:v[1]}));
   const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
 }
