@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>百香果水果店｜永和文化路・當季鮮果與送禮禮盒</title>
-<meta name="description" content="百香果水果店，位於新北市永和區文化路 39 號。每日挑選當季水果，提供送禮禮盒、宅配與 LINE 預訂。看看這個月什麼最好吃。">
+<title>百香果水果店 Happy Fruit｜永和文化路・當季鮮果與送禮禮盒</title>
+<meta name="description" content="百香果水果店（Happy Fruit），位於新北市永和區文化路 39 號。每日挑選當季水果，提供送禮禮盒、宅配與 LINE 預訂。看看這個月什麼最好吃。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="百香果水果店">
-<meta property="og:title" content="百香果水果店｜永和文化路・當季鮮果與送禮禮盒">
+<meta property="og:title" content="百香果水果店 Happy Fruit｜永和文化路・當季鮮果與送禮禮盒">
 <meta property="og:description" content="永和文化路 39 號。每日挑選當季水果、送禮禮盒、宅配到府，LINE 就能預訂。">
 <meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%235a2d4f'/><circle cx='50' cy='50' r='34' fill='%23e8b64a'/><g fill='%233a2a1a'><circle cx='40' cy='42' r='4'/><circle cx='58' cy='40' r='4'/><circle cx='50' cy='56' r='4'/><circle cx='38' cy='60' r='3.5'/><circle cx='62' cy='60' r='3.5'/></g></svg>">
@@ -273,7 +273,7 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
 
 <nav id="nav">
   <div class="wrap nav-in">
-    <a href="#top" class="logo"><svg><use href="#mark"/></svg><span><b class="js-name">百香果水果店</b><small>永和・文化路</small></span></a>
+    <a href="#top" class="logo"><svg><use href="#mark"/></svg><span><b class="js-name">百香果水果店</b><small class="js-en">Happy Fruit</small></span></a>
     <div class="links">
       <a href="#now">本月當季</a><a href="#fruits">水果圖鑑</a><a href="#calendar">產季月曆</a><a href="#gifts">禮盒</a><a href="#delivery">宅配</a><a href="#visit">交通</a>
     </div>
@@ -290,7 +290,7 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
     <div class="hero-grid">
       <div class="vert reveal">當季，<em>剛剛好</em>。</div>
       <div class="hero-copy reveal">
-        <div class="en">Seasonal Fruits, Yonghe</div>
+        <div class="en"><span class="js-en">Happy Fruit</span> · Yonghe</div>
         <h1><span class="js-name">百香果水果店</span><br>永和文化路的街邊水果店</h1>
         <p>每天挑選這個季節最好吃的水果。自己吃、送長輩、送客戶，告訴我們用途，我們幫你挑到剛好。</p>
         <div class="status" id="status" hidden><span class="dot" id="openDot"></span><span id="openText"></span></div>
@@ -441,7 +441,7 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
 <footer>
   <div class="wrap">
     <div><b class="js-name">百香果水果店</b><span id="footAddr"></span></div>
-    <div class="c">Seasonal Fruits · Yonghe, New Taipei</div>
+    <div class="c"><span class="js-en">Happy Fruit</span> · Yonghe, New Taipei</div>
   </div>
 </footer>
 
@@ -460,15 +460,19 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
    ===================================================================== */
 const STORE = {
   name: '百香果水果店',
+  nameEn: 'Happy Fruit',   // Google 地圖上的商家名稱
   address: '新北市永和區文化路39號',
   googleMaps: 'https://maps.app.goo.gl/fpBgxfCud25j7X61A', // Google 商家分享連結
-  phone: '',          // 例如：'02-2921-xxxx'
+  phone: '02-2928-2295',
   lineId: '',         // LINE 官方帳號 ID，例如：'@abc1234'
   facebook: '',       // 粉絲專頁完整網址
   instagram: '',      // IG 帳號，例如：'passionfruit_yonghe'
   // 營業時間：0=週日 … 6=週六，例如 1: ['08:00','21:00']；公休填 null。
   // 整個設成 null 代表尚未提供，網站不會顯示「營業中」。
-  hours: null,
+  hours: {
+    0: ['10:00','22:00'], 1: ['10:00','22:00'], 2: ['10:00','22:00'], 3: ['10:00','22:00'],
+    4: ['10:00','22:00'], 5: ['10:00','22:00'], 6: ['10:00','22:00'],
+  },
   featured: [],       // 店長推薦，例如：['茂谷柑','草莓']
   delivery: {         // 宅配資訊（空白會顯示「請洽詢」）
     area: '',         // 例如：'台灣本島（離島請洽詢）'
@@ -567,6 +571,7 @@ function seasonStage(f) {
 /* store info */
 function fillStore() {
   $$('.js-name').forEach(el => el.textContent = STORE.name);
+  $$('.js-en').forEach(el => el.textContent = STORE.nameEn || '');
   $$('.js-line').forEach(a => { a.href = lineUrl; if (STORE.lineId) { a.target = '_blank'; a.rel = 'noopener'; } });
   $$('.js-tel').forEach(a => a.href = telUrl);
   $('#addr').textContent = STORE.address || '（地址待補）';
@@ -586,8 +591,10 @@ function fillStore() {
   if (!STORE.hours) {
     $('#hours').innerHTML = '<tr><td style="color:var(--mut)">（營業時間待補，歡迎來電洽詢）</td></tr>';
   } else {
-    $('#hours').innerHTML = [1,2,3,4,5,6,0].map(d => { const h = STORE.hours[d];
-      return `<tr class="${d===today?'today':''}"><td>${names[d]}</td><td>${h ? h.join(' – ') : '公休'}</td></tr>`; }).join('');
+    const vals = [0,1,2,3,4,5,6].map(d => STORE.hours[d] ? STORE.hours[d].join(' – ') : '公休');
+    $('#hours').innerHTML = vals.every(v => v === vals[0] && v !== '公休')
+      ? `<tr class="today"><td>每天</td><td>${vals[0]}</td></tr><tr><td colspan="2" style="color:var(--mut);font-size:12.5px">全年無休（特殊節日以 Google 地圖公告為準）</td></tr>`
+      : [1,2,3,4,5,6,0].map(d => `<tr class="${d===today?'today':''}"><td>${names[d]}</td><td>${vals[d]}</td></tr>`).join('');
     const h = STORE.hours[today], mins = NOW.getHours()*60 + NOW.getMinutes();
     const toM = t => { const [a,b] = t.split(':'); return +a*60 + +b; };
     const open = h && mins >= toM(h[0]) && mins < toM(h[1]);
@@ -610,8 +617,8 @@ function fillStore() {
     <a class="btn btn-line btn-sm" href="${lineUrl}" ${STORE.lineId?'target="_blank" rel="noopener"':''}><span class="arrow">LINE 預訂&nbsp;</span></a></div></article>`).join('');
 
   // structured data
-  const ld = {'@context':'https://schema.org','@type':'GroceryStore',name:STORE.name,url:PAGE_URL,
-    address:{'@type':'PostalAddress',streetAddress:'文化路39號',addressLocality:'永和區',addressRegion:'新北市',addressCountry:'TW'}};
+  const ld = {'@context':'https://schema.org','@type':'GroceryStore',name:STORE.name,alternateName:STORE.nameEn,url:PAGE_URL,
+    address:{'@type':'PostalAddress',streetAddress:'文化路39號',addressLocality:'永和區',addressRegion:'新北市',postalCode:'234',addressCountry:'TW'}};
   if (STORE.phone) ld.telephone = STORE.phone;
   const same = [STORE.googleMaps, fbUrl, igUrl].filter(Boolean); if (same.length) ld.sameAs = same;
   if (STORE.hours) ld.openingHoursSpecification = Object.entries(STORE.hours).filter(([,v])=>v).map(([k,v])=>({'@type':'OpeningHoursSpecification',dayOfWeek:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][k],opens:v[0],closes:v[1]}));
