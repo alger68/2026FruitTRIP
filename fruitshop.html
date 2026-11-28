@@ -212,6 +212,7 @@ nav.scrolled{border-color:var(--line)}
 @media(max-width:900px){.share-grid{grid-template-columns:1fr;gap:32px}.qr-box{max-width:280px}}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--paper);padding:11px 22px;font-size:13.5px;letter-spacing:.14em;transition:.25s;z-index:99;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.toast{bottom:76px}}
 
 /* VISIT */
 .visit{display:grid;grid-template-columns:1fr 1.15fr;gap:40px}
@@ -234,6 +235,87 @@ footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;fle
 footer b{display:block;font-family:var(--serif);font-weight:600;color:var(--ink);font-size:18px;letter-spacing:.24em}
 footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
 
+/* TODAY BOARD */
+.today{background:var(--white);border-bottom:1px solid var(--line)}
+.board-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:-20px 0 22px}
+.board-date{font-family:var(--serif);font-weight:600;letter-spacing:.16em;font-size:15px}
+.board-date small{display:block;font-family:'Noto Sans TC',sans-serif;font-weight:400;font-size:12px;color:var(--mut);letter-spacing:.1em}
+.board-note{font-size:12.5px;color:var(--mut);max-width:520px}
+.board{border-top:1px solid var(--ink)}
+.b-item{display:grid;grid-template-columns:84px 1fr auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.b-item.sold{opacity:.45}
+.b-ph{width:84px;height:84px;display:grid;place-items:center;overflow:hidden;font-size:40px}
+.b-ph img{width:100%;height:100%;object-fit:cover}
+.b-ph span.ch{font-family:var(--serif);font-weight:600;font-size:36px;color:rgba(255,255,255,.92)}
+.b-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.b-top h3{font-family:var(--serif);font-weight:600;font-size:18px;letter-spacing:.14em;cursor:pointer}
+.ripe{font-size:11.5px;letter-spacing:.12em;padding:1px 9px;border:1px solid currentColor}
+.ripe.r-today{color:var(--plum)}.ripe.r-wait{color:var(--moss)}.ripe.r-long{color:var(--mut)}.ripe.r-sold{color:var(--mut)}
+.b-note{font-size:14px;color:var(--ink2);margin-top:2px}
+.b-meta{font-size:12px;color:var(--mut)}
+.b-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.b-price{font-family:var(--serif);font-size:18px;color:var(--ink);white-space:nowrap}
+.b-price small{font-family:'Noto Sans TC',sans-serif;font-size:12px;color:var(--mut)}
+.b-price.ask{font-family:'Noto Sans TC',sans-serif;font-size:12.5px;color:var(--mut)}
+.step{display:inline-flex;align-items:center;border:1px solid var(--ink)}
+.step button{width:34px;height:32px;font-size:17px;line-height:1}
+.step button:hover{background:var(--ink);color:var(--paper)}
+.step b{min-width:30px;text-align:center;font-weight:500;font-size:14px}
+.add{border:1px solid var(--ink);padding:5px 14px;font-size:13px;letter-spacing:.14em;white-space:nowrap}
+.add:hover{background:var(--ink);color:var(--paper)}
+.board-more{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px;font-size:13.5px;color:var(--ink2)}
+@media(max-width:600px){.b-item{grid-template-columns:64px 1fr;gap:12px}.b-ph{width:64px;height:64px;font-size:32px}.b-side{grid-column:2;flex-direction:row;justify-content:space-between;align-items:center}}
+
+/* GIFT BUILDER */
+.gb{display:grid;grid-template-columns:1fr 1fr;background:var(--white);margin-bottom:36px;border:1px solid var(--line)}
+.gb-form{padding:30px 28px;border-right:1px solid var(--line);display:grid;gap:16px;align-content:start}
+.gb-form h3,.gb-out h3{font-family:var(--serif);font-weight:600;letter-spacing:.2em;font-size:18px}
+.gb-form label{display:grid;gap:4px;font-size:12.5px;color:var(--mut);letter-spacing:.14em}
+.gb-form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+select,input,textarea{font:inherit;letter-spacing:.04em;color:var(--ink);background:var(--paper2);border:1px solid var(--line);padding:10px 12px;width:100%;border-radius:0;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-offset:-1px}
+.gb-out{padding:30px 28px;display:flex;flex-direction:column;gap:14px}
+.gb-out .ph0{color:var(--mut);font-size:14px;margin:auto 0}
+.gb-list{list-style:none;border-top:1px solid var(--line)}
+.gb-list li{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line2)}
+.gb-list li span{font-size:24px;width:32px;text-align:center}
+.gb-list li b{font-family:var(--serif);font-weight:600;letter-spacing:.12em}
+.gb-list li small{color:var(--mut);font-size:12px;margin-left:auto}
+.gb-why{font-size:13.5px;color:var(--ink2)}
+@media(max-width:900px){.gb{grid-template-columns:1fr}.gb-form{border-right:none;border-bottom:1px solid var(--line)}}
+
+/* ORDER DRAWER */
+.drawer{position:fixed;inset:0;z-index:85;background:rgba(38,34,31,.45);display:none;justify-content:flex-end}
+.drawer.open{display:flex}
+.dsheet{background:var(--paper2);width:100%;max-width:440px;height:100%;overflow:auto;padding:24px 24px 40px;animation:slide .3s ease}
+@keyframes slide{from{transform:translateX(30px);opacity:0}}
+.dhead{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:6px}
+.dhead h3{font-family:var(--serif);font-weight:600;letter-spacing:.22em;font-size:19px}
+.dhead button{font-size:26px;width:40px;height:40px}
+.c-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line2)}
+.c-row b{font-family:var(--serif);font-weight:600;letter-spacing:.12em;font-size:15px}
+.c-row small{display:block;font-size:12px;color:var(--mut)}
+.c-row .rm{font-size:12px;color:var(--mut);text-decoration:underline}
+.c-empty{color:var(--mut);font-size:14px;padding:24px 0;text-align:center}
+.dform{display:grid;gap:12px;margin-top:20px}
+.dform label{display:grid;gap:4px;font-size:12.5px;color:var(--mut);letter-spacing:.12em}
+.dform .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.radios{display:flex;gap:8px}
+.radios label{flex:1;display:block;cursor:pointer}
+.radios input{position:absolute;opacity:0;width:0}
+.radios span{display:block;text-align:center;border:1px solid var(--line);padding:9px 6px;font-size:13.5px;color:var(--ink2);letter-spacing:.1em}
+.radios input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.dnote{font-size:12px;color:var(--mut);line-height:1.7}
+.dbtns{display:grid;gap:10px;margin-top:6px}
+.done{background:var(--gold-s);padding:18px;font-size:14px;display:grid;gap:10px;margin-top:16px}
+.done b{font-family:var(--serif);letter-spacing:.14em}
+.cart-fly{position:fixed;right:24px;bottom:24px;z-index:70;display:none;background:var(--ink);color:var(--paper);padding:14px 22px;font-size:14px;letter-spacing:.16em;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.cart-fly.show{display:inline-flex;gap:10px;align-items:center}
+.cart-fly i{font-style:normal;background:var(--gold);color:var(--ink);min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font-size:12px;letter-spacing:0;padding:0 6px}
+.fab .cnt{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:var(--ink);font-size:11px;letter-spacing:0;margin-left:4px;padding:0 5px}
+@media(max-width:900px){.cart-fly{display:none!important}}
+
 /* MODAL */
 .modal{position:fixed;inset:0;background:rgba(38,34,31,.45);display:none;align-items:flex-end;justify-content:center;z-index:80;padding:16px}
 .modal.open{display:flex}
@@ -251,9 +333,9 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
 .sheet dt{font-size:13px;color:var(--mut);letter-spacing:.14em}
 .sheet dd{font-size:14.5px}
 .sheet .btns{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
-.fab{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;grid-template-columns:1fr 1fr;background:var(--ink);color:var(--paper)}
-.fab a{padding:15px 0;text-align:center;font-size:14px;letter-spacing:.18em}
-.fab a+a{border-left:1px solid rgba(255,255,255,.2)}
+.fab{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;grid-template-columns:1fr 1.2fr 1fr;background:var(--ink);color:var(--paper)}
+.fab a,.fab button{padding:15px 0;text-align:center;font-size:14px;letter-spacing:.14em;color:var(--paper)}
+.fab > *+*{border-left:1px solid rgba(255,255,255,.2)}
 @media(max-width:900px){.fab{display:grid}}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .9s,transform .9s}
 .reveal.in{opacity:1;transform:none}
@@ -275,13 +357,13 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
   <div class="wrap nav-in">
     <a href="#top" class="logo"><svg><use href="#mark"/></svg><span><b class="js-name">百香果水果店</b><small class="js-en">Happy Fruit</small></span></a>
     <div class="links">
-      <a href="#now">本月當季</a><a href="#fruits">水果圖鑑</a><a href="#calendar">產季月曆</a><a href="#gifts">禮盒</a><a href="#delivery">宅配</a><a href="#visit">交通</a>
+      <a href="#today">今日看板</a><a href="#now">本月當季</a><a href="#fruits">圖鑑</a><a href="#calendar">月曆</a><a href="#gifts">禮盒</a><a href="#delivery">宅配</a><a href="#visit">交通</a>
     </div>
-    <a class="btn btn-ink btn-sm nav-cta js-line" href="#visit">LINE 預訂</a>
+    <button class="btn btn-ink btn-sm nav-cta" onclick="openCart()">訂購清單 <span class="js-cnt"></span></button>
     <button class="menu-btn" onclick="document.getElementById('mobile').classList.toggle('open')" aria-label="選單"><i></i></button>
   </div>
   <div class="mobile" id="mobile" onclick="this.classList.remove('open')">
-    <a href="#now">本月當季<span>Season</span></a><a href="#fruits">水果圖鑑<span>Fruits</span></a><a href="#calendar">產季月曆<span>Calendar</span></a><a href="#gifts">送禮禮盒<span>Gift</span></a><a href="#delivery">宅配網購<span>Delivery</span></a><a href="#story">關於我們<span>Story</span></a><a href="#share">分享<span>Share</span></a><a href="#visit">來店交通<span>Access</span></a>
+    <a href="#today">今日看板<span>Today</span></a><a href="#now">本月當季<span>Season</span></a><a href="#fruits">水果圖鑑<span>Fruits</span></a><a href="#calendar">產季月曆<span>Calendar</span></a><a href="#gifts">送禮禮盒<span>Gift</span></a><a href="#delivery">宅配網購<span>Delivery</span></a><a href="#story">關於我們<span>Story</span></a><a href="#share">分享<span>Share</span></a><a href="#visit">來店交通<span>Access</span></a>
   </div>
 </nav>
 
@@ -295,8 +377,8 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
         <p>每天挑選這個季節最好吃的水果。自己吃、送長輩、送客戶，告訴我們用途，我們幫你挑到剛好。</p>
         <div class="status" id="status" hidden><span class="dot" id="openDot"></span><span id="openText"></span></div>
         <div class="hero-btns">
-          <a class="btn btn-ink js-line" href="#visit">LINE 詢問・預訂</a>
-          <a class="btn btn-line" href="#now"><span class="arrow">本月當季&nbsp;</span></a>
+          <a class="btn btn-ink" href="#today">看今天到了什麼</a>
+          <a class="btn btn-line" href="#gifts"><span class="arrow">送禮配盒&nbsp;</span></a>
         </div>
       </div>
       <div class="hero-art reveal" aria-hidden="true">
@@ -323,9 +405,19 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
   </div>
 </header>
 
+<section id="today" class="today">
+  <div class="wrap">
+    <div class="sh reveal"><span class="no">01</span><span class="en">Today's Board</span><h2>今日看板</h2>
+      <p>今天到了什麼、哪個正好吃，都在這裡。加入訂購清單後，一鍵傳 LINE 給我們，到店直接取。</p></div>
+    <div class="board-head reveal"><div class="board-date" id="boardDate"></div><div class="board-note" id="boardNote"></div></div>
+    <div class="board reveal" id="board"></div>
+    <div class="board-more reveal"><span>沒看到想要的？圖鑑裡每種水果都能加入清單，我們幫你問貨。</span><button class="btn btn-ink btn-sm" onclick="openCart()">查看訂購清單 <span class="js-cnt"></span></button></div>
+  </div>
+</section>
+
 <section id="now" class="now">
   <div class="wrap">
-    <div class="sh reveal"><span class="no">01</span><span class="en">In Season</span><h2 id="nowTitle">本月當季</h2>
+    <div class="sh reveal"><span class="no">02</span><span class="en">In Season</span><h2 id="nowTitle">本月當季</h2>
       <p>依台灣產季自動更新。「盛產」最甜也最划算，「剛上市」嚐鮮，「快下市」請把握。實際到貨以店內當日為準。</p></div>
     <div class="now-list reveal" id="nowRow"></div>
   </div>
@@ -333,7 +425,7 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
 
 <section id="fruits">
   <div class="wrap">
-    <div class="sh reveal"><span class="no">02</span><span class="en">Fruit Guide</span><h2>水果圖鑑</h2>
+    <div class="sh reveal"><span class="no">03</span><span class="en">Fruit Guide</span><h2>水果圖鑑</h2>
       <p>點選水果，看看怎麼挑、怎麼保存才好吃。這些都是店裡最常被問到的問題。</p></div>
     <div class="cat-bar reveal">
       <div class="chips" id="chips"></div>
@@ -347,7 +439,7 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
 
 <section id="calendar">
   <div class="wrap">
-    <div class="sh reveal"><span class="no">03</span><span class="en">Season Calendar</span><h2>台灣水果產季月曆</h2>
+    <div class="sh reveal"><span class="no">04</span><span class="en">Season Calendar</span><h2>台灣水果產季月曆</h2>
       <p>標色欄位是本月。當季的水果最甜、也最實惠。</p></div>
     <div class="cal reveal" id="cal"></div>
     <p class="note">※ 產季為台灣一般產期概略，會因品種、產地與當年氣候前後調整；進口水果為主要進口期。</p>
@@ -356,15 +448,27 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
 
 <section id="gifts" style="background:var(--paper2)">
   <div class="wrap">
-    <div class="sh reveal"><span class="no">04</span><span class="en">Gift Box</span><h2>送禮禮盒</h2>
+    <div class="sh reveal"><span class="no">05</span><span class="en">Gift Box</span><h2>送禮禮盒</h2>
       <p>依當季水果現挑現配。預算、數量、卡片內容都可以討論，年節與中秋請提早預訂。</p></div>
+    <div class="gb reveal">
+      <div class="gb-form">
+        <h3>送禮配盒小幫手</h3>
+        <div class="row">
+          <label>預算（每盒）<select id="gbBudget"><option value="500">500 元左右</option><option value="1000" selected>1,000 元左右</option><option value="1500">1,500 元左右</option><option value="2000">2,000 元以上</option></select></label>
+          <label>數量<select id="gbQty"><option>1</option><option>2</option><option>3</option><option>5</option><option value="10">10 以上</option></select></label>
+        </div>
+        <label>送給誰<select id="gbWho"><option value="elder">長輩</option><option value="client">客戶・廠商</option><option value="visit">探病・慰問</option><option value="family" selected>家人朋友</option></select></label>
+        <button class="btn btn-ink" id="gbGo">幫我配一盒</button>
+      </div>
+      <div class="gb-out" id="gbOut"><p class="ph0">選好預算和對象，我們依這個月當季水果，先幫你配一個方向。</p></div>
+    </div>
     <div class="gifts" id="giftList"></div>
   </div>
 </section>
 
 <section id="delivery">
   <div class="wrap">
-    <div class="sh reveal"><span class="no">05</span><span class="en">Delivery</span><h2>宅配網購</h2>
+    <div class="sh reveal"><span class="no">06</span><span class="en">Delivery</span><h2>宅配網購</h2>
       <p>不在永和也買得到。傳 LINE 告訴我們要什麼，我們挑好、包好，寄到你家或送禮對象手上。</p></div>
     <div class="deliv">
       <ol class="flow reveal">
@@ -388,7 +492,7 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
   <div class="wrap story">
     <div class="story-art reveal" aria-hidden="true"><span class="v">一顆一顆挑</span><span class="stamp">百香<br>果</span></div>
     <div class="reveal">
-      <div class="sh" style="margin-bottom:26px"><span class="no">06</span><span class="en">Our Story</span><h2>街角的家庭水果店</h2></div>
+      <div class="sh" style="margin-bottom:26px"><span class="no">07</span><span class="en">Our Story</span><h2>街角的家庭水果店</h2></div>
       <p class="body" id="storyText">我們是永和文化路上，一家人一起顧的水果店。熟客愛吃什麼、家裡長輩牙口好不好，我們都記得。買水果不用懂，問我們就好。</p>
       <div class="prom">
         <div><b>親自挑貨</b><small>一箱一箱看過，不滿意的不上架。</small></div>
@@ -402,7 +506,7 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
 <section id="share" class="share">
   <div class="wrap share-grid">
     <div class="reveal">
-      <div class="sh"><span class="no">07</span><span class="en">Share</span><h2>分享給朋友</h2>
+      <div class="sh"><span class="no">08</span><span class="en">Share</span><h2>分享給朋友</h2>
         <p>小店沒有廣告預算，每一次分享都是最大的支持。傳到家族、公司或社區群組，或在 Google 留下一則評論，讓附近的人更容易找到我們。</p></div>
       <div class="share-btns">
         <button class="btn solid" id="nativeShare">分享</button>
@@ -414,7 +518,7 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
     </div>
     <div class="qr-box reveal">
       <div id="qr"></div>
-      <small>掃描開啟本頁</small>
+      <small>掃描看今日到貨</small>
       <button class="btn btn-sm" id="dlQr">下載 QR Code</button>
     </div>
   </div>
@@ -422,7 +526,7 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
 
 <section id="visit">
   <div class="wrap">
-    <div class="sh reveal"><span class="no">08</span><span class="en">Access</span><h2>來店交通</h2></div>
+    <div class="sh reveal"><span class="no">09</span><span class="en">Access</span><h2>來店交通</h2></div>
     <div class="visit">
       <div class="info reveal">
         <table>
@@ -445,7 +549,30 @@ footer .c{font-family:var(--latin);font-style:italic;letter-spacing:.1em}
   </div>
 </footer>
 
-<div class="fab"><a class="js-tel" href="#visit">撥打電話</a><a class="js-line" href="#visit">LINE 預訂</a></div>
+<div class="fab"><a class="js-tel" href="#visit">撥打電話</a><button onclick="openCart()">訂購清單<span class="cnt js-cnt"></span></button><a class="js-line" href="#visit">LINE</a></div>
+<button class="cart-fly" id="cartFly" onclick="openCart()">訂購清單 <i class="js-cnt"></i></button>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)closeCart()">
+  <div class="dsheet" role="dialog" aria-modal="true" aria-label="訂購清單">
+    <div class="dhead"><h3>訂購清單</h3><button onclick="closeCart()" aria-label="關閉">×</button></div>
+    <div id="cartList"></div>
+    <div class="dform">
+      <div class="row">
+        <label>取貨日<select id="oDay"></select></label>
+        <label>時段<select id="oTime"><option>10:00–12:00</option><option>12:00–14:00</option><option>14:00–17:00</option><option selected>17:00–19:00</option><option>19:00–22:00</option></select></label>
+      </div>
+      <div class="radios"><label><input type="radio" name="oWay" value="到店自取" checked><span>到店自取</span></label><label><input type="radio" name="oWay" value="外送／宅配（請報價）"><span>外送・宅配</span></label></div>
+      <div class="row">
+        <label>稱呼<input id="oName" placeholder="例：王小姐" autocomplete="name"></label>
+        <label>手機<input id="oTel" type="tel" placeholder="方便聯絡" autocomplete="tel"></label>
+      </div>
+      <label>備註<textarea id="oNote" rows="2" placeholder="例：要送長輩、幫我挑熟一點的、外送地址"></textarea></label>
+      <p class="dnote">送出後，我們會確認今日到貨與價格再回覆你，回覆確認後訂單才成立。</p>
+      <div class="dbtns" id="oBtns"></div>
+      <div id="oDone"></div>
+    </div>
+  </div>
+</div>
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="sheet" role="dialog" aria-modal="true" id="sheet"></div>
@@ -474,6 +601,9 @@ const STORE = {
     4: ['10:00','22:00'], 5: ['10:00','22:00'], 6: ['10:00','22:00'],
   },
   featured: [],       // 店長推薦，例如：['茂谷柑','草莓']
+  // 今日看板：Google 試算表「發布到網路」的 CSV 網址（設定方式見 FRUITSHOP_SETUP.md）
+  // 空白時，看板會先顯示本月當季品項（不顯示價格）
+  sheetCsv: '',
   delivery: {         // 宅配資訊（空白會顯示「請洽詢」）
     area: '',         // 例如：'台灣本島（離島請洽詢）'
     carrier: '',      // 例如：'黑貓宅急便 冷藏'
@@ -675,12 +805,14 @@ function openFruit(name) {
     <div class="bd"><h3>${esc(f.n)}</h3><div class="o">${esc(f.o)}</div>
     <dl><div><dt>產季</dt><dd>${f.m.length>=12?'全年':f.m.map(m=>m+'月').join('・')}${s&&s.k!=='all'?`　<span style="color:var(--plum)">現在${s.t}</span>`:!s?'　<span style="color:var(--mut)">目前非產季</span>':''}</dd></div>
     <div><dt>挑選</dt><dd>${esc(f.pick)}</dd></div><div><dt>保存</dt><dd>${esc(f.keep)}</dd></div></dl>
-    <div class="btns"><a class="btn btn-ink btn-sm" ${STORE.lineId?'target="_blank" rel="noopener"':''} href="${lineUrl}" onclick="closeModal()">詢問今日到貨</a><button class="btn btn-line btn-sm" data-share="${esc(f.n)}">分享</button></div></div>`;
+    <div class="btns"><button class="btn btn-ink btn-sm" data-add="${esc(f.n)}">加入訂購清單</button><button class="btn btn-line btn-sm" data-share="${esc(f.n)}">分享</button></div></div>`;
   $('#modal').classList.add('open');
 }
 function closeModal() { $('#modal').classList.remove('open'); }
 document.addEventListener('keydown', e => e.key==='Escape' && closeModal());
 document.addEventListener('click', e => {
+  const ad = e.target.closest('[data-add]'); if (ad) { addCart(ad.dataset.add, 1, ad.dataset.unit); if (ad.closest('#modal')) closeModal(); return; }
+  const mi = e.target.closest('[data-minus]'); if (mi) { addCart(mi.dataset.minus, -1); return; }
   const sh = e.target.closest('[data-share]'); if (sh) { share(`${sh.dataset.share} 現在正好吃！推薦永和的${STORE.name}`); return; }
   const t = e.target.closest('[data-fruit]'); if (t) { e.preventDefault(); openFruit(t.dataset.fruit); return; }
   const c = e.target.closest('[data-cat]'); if (c) { curCat = c.dataset.cat; renderChips(); renderGrid(); }
@@ -704,20 +836,170 @@ $('#shareLine').href = 'https://social-plugins.line.me/lineit/share?url=' + enco
 $('#shareFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(PAGE_URL);
 function makeQR() {
   if (typeof QRCode === 'undefined') { $('#qr').innerHTML = '<small>QR Code 載入失敗，請重新整理</small>'; return; }
-  new QRCode($('#qr'), {text:PAGE_URL, width:360, height:360, colorDark:'#26221f', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M});
+  new QRCode($('#qr'), {text:PAGE_URL + '#today', width:360, height:360, colorDark:'#26221f', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M});
 }
 $('#dlQr').onclick = () => {
   const cv = $('#qr canvas'); if (!cv) return toast('QR Code 尚未產生');
   const out = document.createElement('canvas'); out.width = 440; out.height = 540;
   const g = out.getContext('2d'); g.fillStyle = '#fffefb'; g.fillRect(0,0,440,540); g.drawImage(cv,40,40,360,360);
   g.fillStyle = '#26221f'; g.textAlign = 'center'; g.font = '600 30px "Noto Serif TC",serif'; g.fillText(STORE.name, 220, 456);
-  g.font = '17px "Noto Sans TC",sans-serif'; g.fillStyle = '#8a8178'; g.fillText('掃描查看本月當季水果', 220, 494);
+  g.font = '17px "Noto Sans TC",sans-serif'; g.fillStyle = '#8a8178'; g.fillText('掃描看今天到了什麼水果', 220, 494);
   const a = document.createElement('a'); a.download = STORE.name + '-QR.png'; a.href = out.toDataURL('image/png'); a.click();
 };
 
+/* ================= 今日看板 ================= */
+let BOARD = [], BOARD_LIVE = false;
+function parseCSV(t) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i+1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && t[i+1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+const COLS = {name:['水果','品名','name'], price:['價格','price'], unit:['單位','unit'], ripe:['熟度','ripe'], note:['一句話','老闆說','note'], photo:['照片','photo'], status:['狀態','status'], origin:['產地','origin']};
+function rowsToBoard(rows) {
+  const head = rows[0].map(h => h.trim().toLowerCase());
+  const idx = {}; for (const k in COLS) idx[k] = head.findIndex(h => COLS[k].some(n => h === n.toLowerCase()));
+  return rows.slice(1).map(r => { const o = {}; for (const k in idx) o[k] = idx[k] >= 0 ? (r[idx[k]] || '').trim() : ''; return o; }).filter(o => o.name);
+}
+const findFruit = n => FRUITS.find(f => f.n === n) || FRUITS.find(f => n.includes(f.n) || f.n.includes(n));
+const ripeClass = t => /售完|賣完/.test(t) ? 'r-sold' : /今|馬上|即食|現吃/.test(t) ? 'r-today' : /耐放|久放|可放/.test(t) ? 'r-long' : t ? 'r-wait' : '';
+const safeImg = u => /^https:\/\/[^\s"'<>]+$/.test(u) ? u : '';
+function renderBoard(fromSheet) {
+  const days = ['日','一','二','三','四','五','六'];
+  $('#boardDate').innerHTML = `${NOW.getMonth()+1} 月 ${NOW.getDate()} 日（${days[NOW.getDay()]}）<small>${fromSheet ? '店家即時更新' : '本月當季品項'}</small>`;
+  $('#boardNote').textContent = fromSheet ? '價格以「元／單位」計，實際依現場秤重與挑選為準。' : '今日到貨與價格請以店內為準；加入清單傳給我們，會回覆當日價格。';
+  $('#board').innerHTML = BOARD.map(b => {
+    const f = findFruit(b.name) || {n:b.name, e:null, c:'#b8a58a', o:'', m:[]};
+    const sold = /售完|賣完/.test(b.status);
+    const img = safeImg(b.photo);
+    const s = f.m && f.m.length ? seasonStage(f) : null;
+    const q = (CART[b.name] || {}).q || 0;
+    const ctl = sold ? '' : q ? `<span class="step"><button data-minus="${esc(b.name)}" aria-label="減少">−</button><b>${q}</b><button data-add="${esc(b.name)}" data-unit="${esc(b.unit)}" aria-label="增加">+</button></span>`
+                            : `<button class="add" data-add="${esc(b.name)}" data-unit="${esc(b.unit)}">＋ 加入</button>`;
+    const ripe = sold ? '今日售完' : b.ripe;
+    return `<article class="b-item ${sold?'sold':''}">
+      <div class="b-ph" style="${tint(f.c)}">${img ? `<img src="${esc(img)}" alt="${esc(b.name)}" loading="lazy">` : art(f)}</div>
+      <div><div class="b-top"><h3 ${f.pick ? `data-fruit="${esc(f.n)}"` : ''}>${esc(b.name)}</h3>${ripe ? `<span class="ripe ${ripeClass(ripe)}">${esc(ripe)}</span>` : ''}</div>
+        ${b.note ? `<p class="b-note">「${esc(b.note)}」</p>` : ''}
+        <div class="b-meta">${esc(b.origin || f.o || '')}${s && s.k!=='all' ? '・' + s.t : ''}</div></div>
+      <div class="b-side">${b.price ? `<div class="b-price">${esc(b.price)}<small>${b.unit ? ' 元／' + esc(b.unit) : ' 元'}</small></div>` : `<div class="b-price ask">價格請洽</div>`}${ctl}</div>
+    </article>`; }).join('') || '<p class="empty">今天的看板還沒更新，歡迎直接來店或打電話問。</p>';
+}
+async function loadBoard() {
+  if (STORE.sheetCsv) {
+    try {
+      const r = await fetch(STORE.sheetCsv, {cache:'no-store'});
+      if (!r.ok) throw new Error(r.status);
+      const list = rowsToBoard(parseCSV(await r.text()));
+      if (list.length) { BOARD = list; BOARD_LIVE = true; renderBoard(true); return; }
+    } catch (e) { /* 讀不到就用當季清單 */ }
+  }
+  const order = {peak:0,start:1,end:2};
+  BOARD = FRUITS.filter(f => f.m.includes(M) && f.m.length < 12).sort((a,b) => order[seasonStage(a).k] - order[seasonStage(b).k])
+    .slice(0, 10).map(f => ({name:f.n, price:'', unit:'', ripe:'', note:'', photo:'', status:'', origin:''}));
+  renderBoard(false);
+}
+
+/* ================= 訂購清單 ================= */
+let CART = {};
+try { CART = JSON.parse(localStorage.getItem('pf_cart') || '{}') || {}; } catch (e) { CART = {}; }
+function saveCart() { try { localStorage.setItem('pf_cart', JSON.stringify(CART)); } catch (e) {} }
+function cartCount() { return Object.values(CART).reduce((a, c) => a + c.q, 0); }
+function addCart(name, d, unit) {
+  const c = CART[name] || {q:0, u:''};
+  if (unit) c.u = unit;
+  if (!c.u) { const b = BOARD.find(x => x.name === name); c.u = (b && b.unit) || '份'; }
+  c.q = Math.max(0, c.q + d);
+  if (c.q) CART[name] = c; else delete CART[name];
+  saveCart(); syncCart();
+  if (d > 0) toast(`已加入：${name}`);
+}
+function syncCart() {
+  const n = cartCount();
+  $$('.js-cnt').forEach(el => el.textContent = n ? n : '');
+  $('#cartFly').classList.toggle('show', n > 0);
+  renderBoard(BOARD_LIVE);
+  renderCartList();
+}
+function renderCartList() {
+  const items = Object.entries(CART);
+  $('#cartList').innerHTML = items.length ? items.map(([n, c]) => `<div class="c-row"><div><b>${esc(n)}</b><small>${(BOARD.find(b => b.name === n) || {}).price ? '今日價 ' + esc(BOARD.find(b => b.name === n).price) + ' 元／' + esc(c.u) : '價格由店家回覆'}</small></div>
+      <span class="step"><button data-minus="${esc(n)}" aria-label="減少">−</button><b>${c.q}</b><button data-add="${esc(n)}" aria-label="增加">+</button></span><span style="font-size:13px;color:var(--mut)">${esc(c.u)}</span></div>`).join('')
+    : '<p class="c-empty">清單是空的。到「今日看板」或「圖鑑」按＋加入吧。</p>';
+  const can = items.length > 0;
+  $('#oBtns').innerHTML = STORE.lineId
+    ? `<button class="btn btn-ink" ${can?'':'disabled style="opacity:.4"'} onclick="sendOrder()">用 LINE 傳送訂單</button>${STORE.phone?`<a class="btn btn-line" href="${telUrl}">直接打電話 ${esc(STORE.phone)}</a>`:''}`
+    : `<button class="btn btn-ink" ${can?'':'disabled style="opacity:.4"'} onclick="sendOrder()">複製訂單內容</button>${STORE.phone?`<a class="btn btn-line" href="${telUrl}">打電話訂購 ${esc(STORE.phone)}</a>`:''}`;
+}
+function fillDays() {
+  const d = ['日','一','二','三','四','五','六'], out = [];
+  for (let i = 0; i < 7; i++) { const t = new Date(NOW); t.setDate(t.getDate() + i);
+    out.push(`<option>${i===0?'今天':i===1?'明天':i===2?'後天':''} ${t.getMonth()+1}/${t.getDate()}（${d[t.getDay()]}）</option>`); }
+  $('#oDay').innerHTML = out.join('');
+  $('#oDay').selectedIndex = NOW.getHours() >= 19 ? 1 : 0;
+}
+function orderText() {
+  const lines = Object.entries(CART).map(([n, c]) => `・${n} × ${c.q} ${c.u}`);
+  const way = (document.querySelector('input[name="oWay"]:checked') || {}).value || '到店自取';
+  const opt = (label, id) => { const v = $(id).value.trim(); return v ? [`${label}：${v}`] : []; };
+  return [`【${STORE.name} 訂購】`, ...lines, '', `取貨：${$('#oDay').value.trim()} ${$('#oTime').value}`, `方式：${way}`,
+    ...opt('稱呼', '#oName'), ...opt('手機', '#oTel'), ...opt('備註', '#oNote'), '', '麻煩確認今日價格與到貨，謝謝！'].join('\n');
+}
+function sendText(text) {
+  if (STORE.lineId) {
+    const id = STORE.lineId.startsWith('@') ? STORE.lineId : '@' + STORE.lineId;
+    window.open('https://line.me/R/oaMessage/' + encodeURIComponent(id) + '/?' + encodeURIComponent(text), '_blank', 'noopener');
+    return 'line';
+  }
+  copy(text); return 'copy';
+}
+function sendOrder() {
+  if (!cartCount()) return;
+  const how = sendText(orderText());
+  const gm = STORE.googleMaps;
+  $('#oDone').innerHTML = `<div class="done"><b>${how === 'line' ? '已開啟 LINE，按送出就完成了' : '訂單內容已複製'}</b>
+    <span>${how === 'line' ? '我們確認後會回覆你。' : STORE.phone ? `請打電話 ${esc(STORE.phone)} 或貼到我們的 LINE／臉書私訊。` : '請貼到我們的 LINE 或臉書私訊。'}</span>
+    ${gm ? `<a class="arrow" target="_blank" rel="noopener" href="${esc(gm)}" style="color:var(--plum);font-size:13.5px">喜歡我們嗎？在 Google 留個評論&nbsp;</a>` : ''}</div>`;
+}
+function openCart() { renderCartList(); $('#drawer').classList.add('open'); $('#oDone').innerHTML = ''; }
+function closeCart() { $('#drawer').classList.remove('open'); }
+document.addEventListener('keydown', e => e.key === 'Escape' && closeCart());
+
+/* ================= 送禮配盒 ================= */
+const GIFT_PREF = {
+  elder:  {t:'以好剝、好入口、不需要費力處理的水果為主。', l:['釋迦','木瓜','香蕉','甜柿','椪柑','茂谷柑','柳丁','水梨','韓國水梨','哈密瓜','麝香葡萄','百香果']},
+  client: {t:'以體面的大果與精品進口水果為主，打開有質感。', l:['日本富士蘋果','韓國水梨','麝香葡萄','智利櫻桃','美國櫻桃','愛文芒果','水蜜桃','茂谷柑','梨山蘋果','巨峰葡萄','草莓','甜柿']},
+  visit:  {t:'以耐放、好處理、香氣溫和的水果為主。', l:['梨山蘋果','日本富士蘋果','紐西蘭奇異果','柳丁','椪柑','水梨','韓國水梨','芭樂','茂谷柑','甜柿']},
+  family: {t:'以當季盛產、最好吃也最划算的組合為主。', l:FRUITS.map(f => f.n)},
+};
+function giftSuggest() {
+  const budget = +$('#gbBudget').value, who = $('#gbWho').value, qty = $('#gbQty').value;
+  const n = budget <= 500 ? 2 : budget <= 1000 ? 3 : 4;
+  const order = {peak:0,start:1,end:2,all:3};
+  const pool = GIFT_PREF[who].l.map(findFruit).filter(f => f && f.m.includes(M))
+    .sort((a, b) => order[seasonStage(a).k] - order[seasonStage(b).k]);
+  const pick = [...new Set(pool)].slice(0, n);
+  const whoTxt = $('#gbWho').selectedOptions[0].text, bTxt = $('#gbBudget').selectedOptions[0].text;
+  const text = [`【${STORE.name} 禮盒詢問】`, `預算：每盒 ${bTxt}`, `數量：${qty} 盒`, `送給：${whoTxt}`,
+    ...(pick.length ? [`想要的方向：${pick.map(f => f.n).join('、')}`] : []), '', '麻煩幫我依今天到貨配盒並報價，謝謝！'].join('\n');
+  $('#gbOut').innerHTML = `<h3>建議方向</h3>
+    <ul class="gb-list">${pick.map(f => `<li><span>${f.e || `<i style="font-style:normal;font-family:var(--serif);font-weight:600;font-size:15px;color:#fff;background:${f.c};width:28px;height:28px;display:inline-grid;place-items:center;border-radius:50%">${esc(f.n[0])}</i>`}</span><b>${esc(f.n)}</b><small>${seasonStage(f).t}</small></li>`).join('') || '<li>這個月我們直接幫你挑</li>'}</ul>
+    <p class="gb-why">${GIFT_PREF[who].t}實際內容與價格，會依當天到貨和熟度配好再回覆你。</p>
+    <button class="btn btn-ink" id="gbSend">${STORE.lineId ? '傳給老闆配盒' : '複製詢問內容'}</button>`;
+  $('#gbSend').onclick = () => { const how = sendText(text); if (how === 'copy') toast(STORE.phone ? `已複製，也可直接打 ${STORE.phone}` : '已複製，貼到我們的 LINE 即可'); };
+}
+$('#gbGo').onclick = giftSuggest;
+
 /* nav + reveal */
 addEventListener('scroll', () => $('#nav').classList.toggle('scrolled', scrollY > 10), {passive:true});
-fillStore(); renderNow(); renderChips(); renderGrid(); renderCal(); makeQR();
+fillStore(); renderNow(); renderChips(); renderGrid(); renderCal(); makeQR(); fillDays(); loadBoard().then(syncCart);
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), {threshold:.1});
 $$('.reveal').forEach(el => io.observe(el));
 </script>
