@@ -152,6 +152,28 @@ nav.scrolled{border-color:var(--line)}
 .cal tr.grp td{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:13px;letter-spacing:.2em;padding-top:20px;border-bottom:1px solid var(--line)}
 .cal a:hover{color:var(--plum)}
 .note{font-size:12.5px;color:var(--mut);margin-top:14px}
+.calm{display:none}
+.calm-months{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-bottom:6px}
+.calm-months button{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;font-family:var(--latin);font-size:19px;line-height:1.1;color:var(--ink2);background:var(--white);position:relative}
+.calm-months button small{display:block;font-family:'Noto Sans TC',sans-serif;font-size:10.5px;color:var(--mut);letter-spacing:.1em}
+.calm-months button.on{background:var(--ink);color:var(--paper)}
+.calm-months button.on small{color:rgba(246,242,234,.7)}
+.calm-months button.now::after{content:"";position:absolute;top:6px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.calm-sum{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 6px;border-bottom:1px solid var(--ink)}
+.calm-sum b{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.16em}
+.calm-sum span{font-size:12.5px;color:var(--mut)}
+.calm-grp{font-family:var(--serif);font-weight:600;font-size:13px;letter-spacing:.22em;color:var(--mut);padding:18px 0 4px}
+.calm-row{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line2);width:100%;text-align:left}
+.calm-row .ic{font-size:22px;text-align:center;line-height:1}
+.calm-row .ic i{font-style:normal;font-family:var(--serif);font-weight:600;font-size:13px;color:#fff;width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center}
+.calm-row b{font-weight:500;font-size:15px;letter-spacing:.1em}
+.calm-row .mini{margin-top:5px;max-width:180px}
+.calm-row .mini i.sel{background:var(--gold)}
+.calm-row .st{font-size:11.5px;letter-spacing:.12em;padding:1px 8px;border:1px solid currentColor;white-space:nowrap}
+.calm-row .st.peak{color:var(--plum)}.calm-row .st.start{color:var(--moss)}.calm-row .st.end{color:var(--mut)}
+.calm-all{font-size:13px;color:var(--ink2);padding:16px 0 0}
+.calm-all b{font-weight:500;color:var(--mut);letter-spacing:.12em;margin-right:6px}
+@media(max-width:700px){.cal{display:none}.calm{display:block}}
 
 /* GIFT */
 .gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
@@ -314,6 +336,7 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-off
 .cart-fly.show{display:inline-flex;gap:10px;align-items:center}
 .cart-fly i{font-style:normal;background:var(--gold);color:var(--ink);min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font-size:12px;letter-spacing:0;padding:0 6px}
 .fab .cnt{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--gold);color:var(--ink);font-size:11px;letter-spacing:0;margin-left:4px;padding:0 5px}
+.fab .cnt:empty,.cart-fly i:empty{display:none}
 @media(max-width:900px){.cart-fly{display:none!important}}
 
 /* MODAL */
@@ -440,8 +463,9 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-off
 <section id="calendar">
   <div class="wrap">
     <div class="sh reveal"><span class="no">04</span><span class="en">Season Calendar</span><h2>台灣水果產季月曆</h2>
-      <p>標色欄位是本月。當季的水果最甜、也最實惠。</p></div>
+      <p>當季的水果最甜、也最實惠。手機上點月份，就能看到那個月有哪些水果。</p></div>
     <div class="cal reveal" id="cal"></div>
+    <div class="calm reveal" id="calm"></div>
     <p class="note">※ 產季為台灣一般產期概略，會因品種、產地與當年氣候前後調整；進口水果為主要進口期。</p>
   </div>
 </section>
@@ -782,8 +806,37 @@ function renderGrid() {
     : `<p class="empty">找不到「${esc(q)}」，歡迎直接詢問，說不定店裡有。</p>`;
 }
 
+/* calendar (phone): pick a month, list fruits */
+let CAL_M = M;
+function stageAt(f, m) {
+  if (!f.m.includes(m) || f.m.length >= 12) return null;
+  const i = f.m.indexOf(m);
+  if (f.m.length >= 3 && i === 0) return {k:'start', t:'剛上市'};
+  if (f.m.length >= 3 && i === f.m.length - 1) return {k:'end', t:'快下市'};
+  return {k:'peak', t:'盛產'};
+}
+function renderCalM() {
+  const order = {peak:0, start:1, end:2};
+  const seasonal = FRUITS.filter(f => f.m.length < 12 && f.m.includes(CAL_M));
+  const allYear = FRUITS.filter(f => f.m.length >= 12);
+  let html = `<div class="calm-months">${Array.from({length:12}, (_, i) => `<button data-calm="${i+1}" class="${i+1===CAL_M?'on':''} ${i+1===M?'now':''}">${i+1}<small>${i+1===M?'本月':'月'}</small></button>`).join('')}</div>
+    <div class="calm-sum"><b>${CAL_M} 月當季</b><span>${seasonal.length} 種・點水果看挑選方法</span></div>`;
+  CATS.slice(1).forEach(c => {
+    const list = seasonal.filter(f => f.cat === c.id).sort((a, b) => order[stageAt(a, CAL_M).k] - order[stageAt(b, CAL_M).k]);
+    if (!list.length) return;
+    html += `<div class="calm-grp">${c.name}</div>` + list.map(f => { const st = stageAt(f, CAL_M);
+      return `<button class="calm-row" data-fruit="${esc(f.n)}"><span class="ic">${f.e || `<i style="background:${f.c}">${esc(f.n[0])}</i>`}</span>
+        <span><b>${esc(f.n)}</b><span class="mini">${Array.from({length:12}, (_, i) => `<i class="${i+1===CAL_M&&f.m.includes(i+1)?'sel':f.m.includes(i+1)?'on':''}"></i>`).join('')}</span></span>
+        <span class="st ${st.k}">${st.t}</span></button>`; }).join('');
+  });
+  html += `<p class="calm-all"><b>全年都有</b>${allYear.map(f => esc(f.n)).join('、')}</p>`;
+  $('#calm').innerHTML = html;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-calm]'); if (b) { CAL_M = +b.dataset.calm; renderCalM(); } });
+
 /* calendar */
 function renderCal() {
+  renderCalM();
   let html = `<table><thead><tr><th></th>${Array.from({length:12},(_,i)=>`<th class="${i+1===M?'cur':''}">${i+1}</th>`).join('')}</tr></thead><tbody>`;
   CATS.slice(1).forEach(c => {
     html += `<tr class="grp"><td colspan="13">${c.name}</td></tr>`;
