@@ -128,15 +128,17 @@ const MoveArt: React.FC = () => {
     ...clamp,
     easing: Easing.inOut(Easing.quad),
   });
-  const kinds = ["strawberry", "grape", "kiwi"] as const;
+  const kinds = ["strawberry", "grape", "lemon", "kiwi"] as const;
   return (
     <svg width={ART_W} height={ART_H}>
       <rect width={ART_W} height={ART_H} rx={30} fill="#13301f" />
       {kinds.map((k, i) => {
         const jump = Math.abs(Math.sin((f + i * 6) / 6)) * 90;
         return (
-          <foreignObject key={k} x={120 + i * 230} y={150 - jump} width={200} height={260}>
-            <FruitChar kind={k} size={170} hat accessory="headband" blinkOffset={i * 30} />
+          <foreignObject key={k} x={50 + i * 195} y={110 - jump} width={190} height={300}>
+            <div style={{ paddingTop: 60 }}>
+              <FruitChar kind={k} size={160} hat accessory="headband" blinkOffset={i * 30} />
+            </div>
           </foreignObject>
         );
       })}
