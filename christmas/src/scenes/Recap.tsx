@@ -16,7 +16,6 @@ export const CARD_LEN = 150;
 
 const ACCESSORY: Record<string, Accessory> = {
   moon: "none",
-  trip: "sunglasses",
   home: "mic",
   move: "headband",
 };

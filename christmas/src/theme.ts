@@ -19,12 +19,12 @@ export const FONT = '"Noto Sans TC", "Noto Color Emoji", sans-serif';
 export const SCENES = {
   intro: { from: 0, duration: 150 },
   cast: { from: 150, duration: 240 },
-  recap: { from: 390, duration: 600 },
-  tree: { from: 990, duration: 300 },
-  outro: { from: 1290, duration: 210 },
+  recap: { from: 390, duration: 450 },
+  tree: { from: 840, duration: 300 },
+  outro: { from: 1140, duration: 210 },
 };
 
-export const TOTAL_FRAMES = 1500;
+export const TOTAL_FRAMES = 1350;
 
 export type FruitKind =
   | "strawberry"
@@ -52,14 +52,6 @@ export const RECAP_CARDS = [
     accent: "#f5c542",
     art: "moon" as const,
     fruit: "orange" as FruitKind,
-  },
-  {
-    date: "10/9–10/12",
-    title: "香港・澳門",
-    note: "水舞間、葡國菜、和威哥會合",
-    accent: "#4ea1ff",
-    art: "trip" as const,
-    fruit: "lemon" as FruitKind,
   },
   {
     date: "10/31",

@@ -65,91 +65,7 @@ const MoonArt: React.FC = () => {
   );
 };
 
-// ② 香港・澳門：飛機飛過、摩天輪轉動
-const TripArt: React.FC = () => {
-  const f = useCurrentFrame();
-  const planeX = interpolate(f, [0, 110], [-160, ART_W + 60], clamp);
-  const planeY = 170 - Math.sin((planeX / ART_W) * Math.PI) * 60;
-  const rot = f * 1.2;
-  return (
-    <svg width={ART_W} height={ART_H}>
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#3b6fd8" />
-          <stop offset="100%" stopColor="#f59fb5" />
-        </linearGradient>
-      </defs>
-      <rect width={ART_W} height={ART_H} rx={30} fill="url(#sky)" />
-      {/* 城市剪影 */}
-      {[60, 140, 200, 280, 330, 400].map((x, i) => (
-        <rect
-          key={i}
-          x={x}
-          y={300 + (i % 3) * 40}
-          width={56}
-          height={ART_H}
-          fill="#253463"
-          opacity={0.85}
-        />
-      ))}
-      {/* 摩天輪 */}
-      <g transform={`translate(640 340)`}>
-        <line x1={0} y1={0} x2={-70} y2={220} stroke="#fff" strokeWidth={8} />
-        <line x1={0} y1={0} x2={70} y2={220} stroke="#fff" strokeWidth={8} />
-        <g transform={`rotate(${rot})`}>
-          <circle r={150} fill="none" stroke="#fff" strokeWidth={8} />
-          {new Array(8).fill(0).map((_, i) => (
-            <line
-              key={i}
-              x1={0}
-              y1={0}
-              x2={Math.cos((i * Math.PI) / 4) * 150}
-              y2={Math.sin((i * Math.PI) / 4) * 150}
-              stroke="#fff"
-              strokeWidth={4}
-            />
-          ))}
-        </g>
-        {new Array(8).fill(0).map((_, i) => {
-          const a = ((rot + i * 45) * Math.PI) / 180;
-          return (
-            <rect
-              key={i}
-              x={Math.cos(a) * 150 - 16}
-              y={Math.sin(a) * 150 - 6}
-              width={32}
-              height={30}
-              rx={8}
-              fill={[COLORS.red, COLORS.gold, "#4ea1ff", COLORS.green][i % 4]}
-            />
-          );
-        })}
-        <circle r={14} fill={COLORS.gold} />
-      </g>
-      {/* 海 */}
-      <rect x={0} y={540} width={ART_W} height={80} fill="#1f4fa3" />
-      <path
-        d={`M0 548 ${new Array(18)
-          .fill(0)
-          .map((_, i) => `Q${i * 50 + 25} ${540 + Math.sin(f / 6 + i) * 6} ${(i + 1) * 50} 548`)
-          .join(" ")}`}
-        stroke="#9cc6ff"
-        strokeWidth={4}
-        fill="none"
-      />
-      {/* 飛機 */}
-      <g transform={`translate(${planeX} ${planeY}) rotate(-6)`}>
-        <line x1={-260} y1={10} x2={-40} y2={10} stroke="#fff" strokeWidth={4} strokeDasharray="14 12" opacity={0.7} />
-        <path d="M-40 0 L80 0 Q110 8 80 18 L-40 18 Z" fill="#fff" />
-        <path d="M0 4 L-30 -50 L-5 -50 L40 4 Z" fill="#e0483e" />
-        <path d="M0 14 L-30 60 L-5 60 L40 14 Z" fill="#e0483e" />
-        <path d="M-40 2 L-60 -30 L-45 -30 L-25 2 Z" fill="#e0483e" />
-      </g>
-    </svg>
-  );
-};
-
-// ③ 新家聚會：房子窗戶一格格亮起、火鍋冒煙
+// ② 新家聚會：房子窗戶一格格亮起、火鍋冒煙
 const HomeArt: React.FC = () => {
   const f = useCurrentFrame();
   const windows = [
@@ -205,7 +121,7 @@ const HomeArt: React.FC = () => {
   );
 };
 
-// ④ 動一下啦：水果開合跳＋進度條跑到 30 分鐘
+// ③ 動一下啦：水果開合跳＋進度條跑到 30 分鐘
 const MoveArt: React.FC = () => {
   const f = useCurrentFrame();
   const progress = interpolate(f, [10, 100], [0, 30], {
@@ -248,14 +164,12 @@ const MoveArt: React.FC = () => {
   );
 };
 
-export const RecapArt: React.FC<{ art: "moon" | "trip" | "home" | "move" }> = ({
+export const RecapArt: React.FC<{ art: "moon" | "home" | "move" }> = ({
   art,
 }) => {
   switch (art) {
     case "moon":
       return <MoonArt />;
-    case "trip":
-      return <TripArt />;
     case "home":
       return <HomeArt />;
     case "move":

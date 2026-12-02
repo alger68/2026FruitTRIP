@@ -1,6 +1,6 @@
 # 🎄 水果幫 2026 聖誕動畫（Remotion）
 
-分鏡腳本見 [SCRIPT.md](SCRIPT.md)。直式 1080×1920、30fps、50 秒。
+分鏡腳本見 [SCRIPT.md](SCRIPT.md)。直式 1080×1920、30fps、45 秒。
 
 ## 使用方式
 
