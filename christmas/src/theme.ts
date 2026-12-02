@@ -40,7 +40,7 @@ export const MEMBERS: { family: string; fruit: FruitKind }[] = [
   { family: "阿伯家", fruit: "orange" },
   { family: "阿冠家", fruit: "grape" },
   { family: "余老闆家", fruit: "pineapple" },
-  { family: "呂老闆家", fruit: "lemon" },
+  { family: "老呂家", fruit: "lemon" },
   { family: "老戰友", fruit: "kiwi" },
 ];
 
