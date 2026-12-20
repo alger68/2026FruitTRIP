@@ -56,7 +56,7 @@ export const RECAP_CARDS = [
   {
     date: "10/31",
     title: "水果家新家聚會",
-    note: "日式清湯火鍋＋壽星環節",
+    note: "",
     accent: "#e0483e",
     art: "home" as const,
     fruit: "strawberry" as FruitKind,
