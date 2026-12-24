@@ -12,7 +12,12 @@
 <link rel="canonical" href="https://alger68.github.io/2026FruitTRIP/fruitshop.html">
 <meta property="og:url" content="https://alger68.github.io/2026FruitTRIP/fruitshop.html">
 <meta property="og:locale" content="zh_TW">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://alger68.github.io/2026FruitTRIP/assets/img/fruitshop-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="百香果水果店的冷藏展示櫃與切好的水果盒">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://alger68.github.io/2026FruitTRIP/assets/img/fruitshop-og.jpg">
 <meta name="theme-color" content="#f6f2ea">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%235a2d4f'/><circle cx='50' cy='50' r='34' fill='%23e8b64a'/><g fill='%233a2a1a'><circle cx='40' cy='42' r='4'/><circle cx='58' cy='40' r='4'/><circle cx='50' cy='56' r='4'/><circle cx='38' cy='60' r='3.5'/><circle cx='62' cy='60' r='3.5'/></g></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,7 +76,7 @@ nav.scrolled{border-color:var(--line)}
 
 /* HERO */
 .hero{padding:64px 0 96px;position:relative}
-.hero-grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:56px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:auto 1fr 1.3fr;gap:48px;align-items:center}
 .vert{writing-mode:vertical-rl;font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,44px);letter-spacing:.32em;line-height:1.7;height:fit-content}
 .vert em{font-style:normal;color:var(--plum)}
 .hero-copy h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.4vw,46px);letter-spacing:.12em;margin:0 0 10px;line-height:1.3}
@@ -83,9 +88,9 @@ nav.scrolled{border-color:var(--line)}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--mut)}
 .dot.on{background:#4d8a5a;box-shadow:0 0 0 4px rgba(77,138,90,.16)}
 .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero-art{position:relative;aspect-ratio:1;max-width:440px;width:100%;justify-self:end}
-.hero-art svg{width:100%;height:100%}
-.hero-art .cap{position:absolute;right:0;bottom:-8px;font-family:var(--latin);font-style:italic;color:var(--mut);font-size:14px;letter-spacing:.14em}
+.hero-photo{margin:0;width:100%}
+.hero-photo img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#1d1714}
+.hero-photo figcaption{font-size:13px;color:var(--mut);letter-spacing:.12em;margin-top:10px}
 .spin{transform-origin:220px 220px;animation:spin 90s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero-facts{display:flex;gap:0;margin-top:72px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -97,7 +102,7 @@ nav.scrolled{border-color:var(--line)}
 @media(max-width:900px){
   .hero{padding:36px 0 64px}
   .hero-grid{grid-template-columns:auto 1fr;gap:28px}
-  .hero-art{grid-column:1/-1;max-width:300px;justify-self:center;order:-1}
+  .hero-photo{grid-column:1/-1;order:-1}
   .vert{font-size:28px}
   .hero-facts{margin-top:48px}.hero-facts b{font-size:32px}.hero-facts b.zh{font-size:19px;line-height:1.68}
 }
@@ -388,6 +393,7 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-off
   "description": "新北市永和區文化路上的家庭水果店，販售當季水果，並提供送禮水果禮盒與水果籃。",
   "url": "https://alger68.github.io/2026FruitTRIP/fruitshop.html",
   "telephone": "+886-2-2928-2295",
+  "image": ["https://alger68.github.io/2026FruitTRIP/assets/img/fruitshop-case.webp"],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "文化路39號",
@@ -447,20 +453,10 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-off
           <a class="btn btn-line" href="#gifts">配送禮盒</a>
         </div>
       </div>
-      <div class="hero-art reveal" aria-hidden="true">
-        <svg viewBox="0 0 440 440">
-          <circle cx="220" cy="220" r="200" fill="#5a2d4f"/>
-          <circle cx="220" cy="220" r="200" fill="url(#sheen)"/>
-          <circle cx="220" cy="220" r="160" fill="#efe7da"/>
-          <circle cx="220" cy="220" r="146" fill="#e8b64a"/>
-          <circle cx="220" cy="220" r="146" fill="url(#pulp)"/>
-          <g class="spin" fill="#3b2b1c" id="seeds"></g>
-          <defs>
-            <radialGradient id="sheen" cx=".3" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
-            <radialGradient id="pulp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f4cf6e"/><stop offset="1" stop-color="#d99b2b"/></radialGradient>
-          </defs>
-        </svg>
-      </div>
+      <figure class="hero-photo reveal">
+        <img src="assets/img/fruitshop-case.webp" srcset="assets/img/fruitshop-case-800.webp 800w, assets/img/fruitshop-case.webp 1360w" sizes="(max-width:900px) 100vw, 560px" width="1360" height="765" alt="百香果水果店的冷藏展示櫃，燈光下擺著一盒盒切好的水果" fetchpriority="high">
+        <figcaption>店裡的冷藏櫃，切好的水果盒</figcaption>
+      </figure>
     </div>
     <div class="hero-facts reveal">
       <div><b id="factNow">—</b><small id="factNowLbl">本月當季</small></div>
@@ -750,18 +746,6 @@ function seasonStage(f) {
   return {k:'peak', t:'盛產'};
 }
 
-/* hero passion fruit seeds */
-(function seeds(){
-  let g = '';
-  for (let ring = 0; ring < 4; ring++) {
-    const r = 28 + ring * 30, n = 6 + ring * 6;
-    for (let k = 0; k < n; k++) {
-      const a = (k / n) * Math.PI * 2 + ring * .4, x = 220 + Math.cos(a) * r, y = 220 + Math.sin(a) * r;
-      g += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5.5" ry="7.5" transform="rotate(${(a*57.3).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" opacity="${.7 + (k%3)*.1}"/>`;
-    }
-  }
-  $('#seeds').innerHTML = g + '<circle cx="220" cy="220" r="6"/>';
-})();
 
 /* store info */
 function fillStore() {
