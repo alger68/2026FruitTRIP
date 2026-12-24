@@ -16,7 +16,7 @@
 <style>
 :root{
   --paper:#f6f2ea; --paper2:#fbf9f4; --white:#fffefb;
-  --ink:#26221f; --ink2:#4a443f; --mut:#8a8178; --line:#dcd3c4; --line2:#ebe4d7;
+  --ink:#26221f; --ink2:#4a443f; --mut:#6c635a; --line:#dcd3c4; --line2:#ebe4d7;
   --plum:#5a2d4f; --plum2:#7a4569; --gold:#c9962e; --gold-s:#f3e6c8; --moss:#55684a;
   --serif:'Noto Serif TC',serif; --latin:'Cormorant Garamond',serif;
 }
@@ -31,12 +31,10 @@ section{padding:104px 0}
 @media(max-width:760px){section{padding:72px 0}}
 
 /* section heading: 番号 + 英字 + 和文 */
-.sh{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:end;margin-bottom:44px}
-.sh .no{grid-row:span 2;font-family:var(--latin);font-size:64px;line-height:.8;color:var(--gold);font-weight:500}
-.sh .en{font-family:var(--latin);font-style:italic;font-size:17px;color:var(--mut);letter-spacing:.12em}
+.sh{margin-bottom:44px}
 .sh h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3.4vw,32px);letter-spacing:.14em;line-height:1.4}
-.sh p{grid-column:1/-1;color:var(--ink2);margin-top:14px;max-width:640px;font-size:15px}
-.rule{height:1px;background:var(--line);margin:0 auto;max-width:1080px}
+.sh p{color:var(--ink2);margin-top:14px;max-width:640px;font-size:15px}
+.sh h3{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.14em;margin:0 0 6px}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;font-size:14.5px;letter-spacing:.16em;border:1px solid var(--ink);transition:background .25s,color .25s}
 .btn-ink{background:var(--ink);color:var(--paper)}
@@ -44,8 +42,6 @@ section{padding:104px 0}
 .btn-line{border-color:var(--ink);color:var(--ink)}
 .btn-line:hover{background:var(--ink);color:var(--paper)}
 .btn-sm{padding:9px 18px;font-size:13px}
-.arrow::after{content:"";width:22px;height:1px;background:currentColor;display:inline-block;transition:width .25s}
-.btn:hover .arrow::after,.arrow:hover::after{width:32px}
 
 /* NAV */
 nav{position:sticky;top:0;z-index:60;background:rgba(246,242,234,.94);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
@@ -64,7 +60,6 @@ nav.scrolled{border-color:var(--line)}
 .menu-btn i{top:20px}.menu-btn i::before{left:0;top:-7px}.menu-btn i::after{left:0;top:7px}
 .mobile{display:none;flex-direction:column;padding:8px 16px 18px;border-top:1px solid var(--line);background:var(--paper)}
 .mobile a{padding:13px 4px;border-bottom:1px solid var(--line2);font-size:14.5px;letter-spacing:.14em;display:flex;justify-content:space-between}
-.mobile a span{font-family:var(--latin);font-style:italic;color:var(--mut)}
 .mobile.open{display:flex}
 @media(max-width:900px){.links,.nav-cta{display:none!important}.menu-btn{display:block}}
 
@@ -73,8 +68,9 @@ nav.scrolled{border-color:var(--line)}
 .hero-grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:56px;align-items:center}
 .vert{writing-mode:vertical-rl;font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,44px);letter-spacing:.32em;line-height:1.7;height:fit-content}
 .vert em{font-style:normal;color:var(--plum)}
-.hero-copy .en{font-family:var(--latin);font-style:italic;font-size:20px;color:var(--gold);letter-spacing:.1em}
-.hero-copy h1{font-family:var(--serif);font-weight:600;font-size:clamp(17px,1.8vw,20px);letter-spacing:.24em;margin:6px 0 22px;line-height:1.8}
+.hero-copy h1{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.4vw,46px);letter-spacing:.12em;margin:0 0 10px;line-height:1.3}
+@media(max-width:380px){.hero-copy h1{font-size:28px;letter-spacing:.06em}}
+.hero-copy .place{font-size:15px;color:var(--ink);letter-spacing:.1em;margin-bottom:18px}
 .hero-copy p{color:var(--ink2);font-size:15px;max-width:400px}
 .status{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2);margin-top:26px;padding:6px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .status[hidden]{display:none}
@@ -176,17 +172,15 @@ nav.scrolled{border-color:var(--line)}
 @media(max-width:700px){.cal{display:none}.calm{display:block}}
 
 /* GIFT */
-.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.gift{background:var(--white);display:flex;flex-direction:column}
-.gift .ph{aspect-ratio:4/3;display:grid;place-items:center;font-size:72px;position:relative}
-.gift .ph em{position:absolute;left:18px;top:14px;font-family:var(--latin);font-size:14px;color:rgba(0,0,0,.4);letter-spacing:.14em}
-.gift .bd{padding:26px 24px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
-.gift h3{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.16em}
-.gift p{font-size:14px;color:var(--ink2)}
-.gift dl{font-size:13px;color:var(--ink2);display:grid;grid-template-columns:auto 1fr;gap:4px 14px;border-top:1px solid var(--line2);padding-top:12px}
-.gift dt{color:var(--mut)}
-.gift .price{font-family:var(--serif);font-size:15px;color:var(--plum);letter-spacing:.1em;margin-top:auto}
-@media(max-width:900px){.gifts{grid-template-columns:1fr}}
+.gifts{border-bottom:1px solid var(--line)}
+.gifts .ghead{display:grid;grid-template-columns:150px 1.3fr 1fr 1fr 150px;gap:24px;padding:0 0 10px;font-size:13px;color:var(--mut);letter-spacing:.14em}
+.gift{display:grid;grid-template-columns:150px 1.3fr 1fr 1fr 150px;gap:24px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.gift .slot{aspect-ratio:4/3;font-size:12px}
+.gift h3{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:.14em;margin-bottom:4px}
+.gift p,.gift .c{font-size:14px;color:var(--ink2)}
+.gift .c i{display:none;font-style:normal;color:var(--mut)}
+.gift .price{color:var(--plum);font-weight:500}
+@media(max-width:900px){.gifts .ghead{display:none}.gift{grid-template-columns:110px 1fr;gap:6px 16px;align-items:start}.gift .slot{grid-row:span 4}.gift .c i{display:inline}.gift .btn{justify-self:start;margin-top:6px}}
 
 /* DELIVERY */
 .deliv{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
@@ -205,11 +199,12 @@ nav.scrolled{border-color:var(--line)}
 .spec .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 @media(max-width:900px){.deliv{grid-template-columns:1fr;gap:36px}}
 
+/* PHOTO SLOT：放實拍照片前的位置標示 */
+.slot{background:#ece4d6;border:1px dashed #b9ab95;display:grid;place-items:center;text-align:center;color:var(--ink2);font-size:13px;letter-spacing:.12em;line-height:1.7;padding:12px}
+.slot b{display:block;font-weight:500;color:var(--ink)}
 /* STORY */
 .story{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
-.story-art{aspect-ratio:4/5;background:linear-gradient(170deg,#efe3cf,#e2cfae);position:relative;display:grid;place-items:center}
-.story-art .v{writing-mode:vertical-rl;font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:.5em;color:rgba(58,40,30,.7)}
-.story-art .stamp{position:absolute;right:22px;bottom:22px;width:56px;height:56px;border:1.5px solid #a3403a;color:#a3403a;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:13px;line-height:1.2;text-align:center;letter-spacing:.05em;transform:rotate(-4deg)}
+.story-art{aspect-ratio:4/5}
 .story p.body{color:var(--ink2);margin-bottom:30px}
 .prom{border-top:1px solid var(--line)}
 .prom div{display:grid;grid-template-columns:120px 1fr;padding:16px 0;border-bottom:1px solid var(--line);gap:12px}
@@ -219,7 +214,9 @@ nav.scrolled{border-color:var(--line)}
 
 /* SHARE */
 .share{background:var(--plum);color:#f3ece3}
-.share .sh .en{color:rgba(243,236,227,.6)}.share .sh p{color:rgba(243,236,227,.82)}.share .sh .no{color:var(--gold)}
+.share .sh p{color:rgba(243,236,227,.86)}
+.share .order-btns{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 30px}
+.share .sub{font-size:13.5px;color:rgba(243,236,227,.86);letter-spacing:.12em;margin:0 0 12px}
 .share-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:56px;align-items:center}
 .share-btns{display:flex;flex-wrap:wrap;gap:12px}
 .share .btn{border-color:rgba(243,236,227,.6);color:#f3ece3}
@@ -242,9 +239,11 @@ nav.scrolled{border-color:var(--line)}
 .info th{width:6em;text-align:left;font-weight:400;color:var(--mut);vertical-align:top;padding:16px 0;border-bottom:1px solid var(--line);letter-spacing:.14em}
 .info td{padding:16px 0;border-bottom:1px solid var(--line)}
 .info tr:first-child th,.info tr:first-child td{border-top:1px solid var(--line)}
-.hours{width:100%;font-size:13.5px}
+.times{max-width:420px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+.hours{width:100%;font-size:15px}
 .hours td{padding:1px 0!important;border:none!important}.hours td:last-child{text-align:right}
-.hours tr.today{color:var(--plum);font-weight:500}
+.hours tr.today{color:var(--plum);font-weight:500;background:none}
+.times .hours td{padding:4px 0!important}
 .socials{display:flex;gap:16px;flex-wrap:wrap}
 .socials a{border-bottom:1px solid var(--line)}
 .socials a:hover{border-color:var(--ink)}
@@ -380,13 +379,13 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-off
   <div class="wrap nav-in">
     <a href="#top" class="logo"><svg><use href="#mark"/></svg><span><b class="js-name">百香果水果店</b><small class="js-en">Happy Fruit</small></span></a>
     <div class="links">
-      <a href="#today">今日看板</a><a href="#now">本月當季</a><a href="#fruits">圖鑑</a><a href="#calendar">月曆</a><a href="#gifts">禮盒</a><a href="#delivery">宅配</a><a href="#visit">交通</a>
+      <a href="#today">今日看板</a><a href="#now">本月當季</a><a href="#fruits">圖鑑</a><a href="#gifts">禮盒</a><a href="#delivery">宅配</a><a href="#calendar">時間・產季</a><a href="#visit">交通</a>
     </div>
     <button class="btn btn-ink btn-sm nav-cta" onclick="openCart()">訂購清單 <span class="js-cnt"></span></button>
     <button class="menu-btn" onclick="document.getElementById('mobile').classList.toggle('open')" aria-label="選單"><i></i></button>
   </div>
   <div class="mobile" id="mobile" onclick="this.classList.remove('open')">
-    <a href="#today">今日看板<span>Today</span></a><a href="#now">本月當季<span>Season</span></a><a href="#fruits">水果圖鑑<span>Fruits</span></a><a href="#calendar">產季月曆<span>Calendar</span></a><a href="#gifts">送禮禮盒<span>Gift</span></a><a href="#delivery">宅配網購<span>Delivery</span></a><a href="#story">關於我們<span>Story</span></a><a href="#share">分享<span>Share</span></a><a href="#visit">來店交通<span>Access</span></a>
+    <a href="#story">關於我們</a><a href="#today">今日看板</a><a href="#now">本月當季</a><a href="#fruits">水果圖鑑</a><a href="#gifts">送禮禮盒</a><a href="#delivery">宅配網購</a><a href="#calendar">營業時間與產季</a><a href="#visit">來店交通</a><a href="#share">訂購・分享</a>
   </div>
 </nav>
 
@@ -395,13 +394,13 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-off
     <div class="hero-grid">
       <div class="vert reveal">當季，<em>剛剛好</em>。</div>
       <div class="hero-copy reveal">
-        <div class="en"><span class="js-en">Happy Fruit</span> · Yonghe</div>
-        <h1><span class="js-name">百香果水果店</span><br>永和文化路的街邊水果店</h1>
-        <p>每天挑選這個季節最好吃的水果。自己吃、送長輩、送客戶，告訴我們用途，我們幫你挑到剛好。</p>
+        <h1 class="js-name">百香果水果店</h1>
+        <p class="place">永和文化路 39 號・每天 10:00–22:00</p>
+        <p>每天早上挑這個季節最好吃的水果。自己吃、送長輩、送客戶，告訴我們用途，我們幫你挑到剛好。</p>
         <div class="status" id="status" hidden><span class="dot" id="openDot"></span><span id="openText"></span></div>
         <div class="hero-btns">
           <a class="btn btn-ink" href="#today">看今天到了什麼</a>
-          <a class="btn btn-line" href="#gifts"><span class="arrow">送禮配盒&nbsp;</span></a>
+          <a class="btn btn-line" href="#gifts">送禮配盒</a>
         </div>
       </div>
       <div class="hero-art reveal" aria-hidden="true">
@@ -417,7 +416,6 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-off
             <radialGradient id="pulp" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f4cf6e"/><stop offset="1" stop-color="#d99b2b"/></radialGradient>
           </defs>
         </svg>
-        <span class="cap">— passion fruit</span>
       </div>
     </div>
     <div class="hero-facts reveal">
@@ -428,9 +426,24 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-off
   </div>
 </header>
 
+<section id="story">
+  <div class="wrap story">
+    <div class="story-art slot reveal"><span><b>待補照片</b>店門口（白天）</span></div>
+    <div class="reveal">
+      <div class="sh" style="margin-bottom:26px"><h2>文化路上的街角水果店</h2></div>
+      <p class="body" id="storyText">我們是永和文化路上，一家人一起顧的水果店。熟客愛吃什麼、家裡長輩牙口好不好，我們都記得。買水果不用懂，問我們就好。</p>
+      <div class="prom">
+        <div><b>親自挑貨</b><small>一箱一箱看過，不滿意的不上架。</small></div>
+        <div><b>先試吃</b><small>甜不甜、熟不熟，我們先吃過再推薦。</small></div>
+        <div><b>分熟度裝</b><small>今天吃的、放兩天吃的，幫你分開裝。</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="today" class="today">
   <div class="wrap">
-    <div class="sh reveal"><span class="no">01</span><span class="en">Today's Board</span><h2>今日看板</h2>
+    <div class="sh reveal"><h2>今日看板</h2>
       <p>今天到了什麼、哪個正好吃，都在這裡。加入訂購清單後，一鍵傳 LINE 給我們，到店直接取。</p></div>
     <div class="board-head reveal"><div class="board-date" id="boardDate"></div><div class="board-note" id="boardNote"></div></div>
     <div class="board reveal" id="board"></div>
@@ -440,7 +453,7 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-off
 
 <section id="now" class="now">
   <div class="wrap">
-    <div class="sh reveal"><span class="no">02</span><span class="en">In Season</span><h2 id="nowTitle">本月當季</h2>
+    <div class="sh reveal"><h2 id="nowTitle">本月當季</h2>
       <p>依台灣產季自動更新。「盛產」最甜也最划算，「剛上市」嚐鮮，「快下市」請把握。實際到貨以店內當日為準。</p></div>
     <div class="now-list reveal" id="nowRow"></div>
   </div>
@@ -448,7 +461,7 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-off
 
 <section id="fruits">
   <div class="wrap">
-    <div class="sh reveal"><span class="no">03</span><span class="en">Fruit Guide</span><h2>水果圖鑑</h2>
+    <div class="sh reveal"><h2>水果圖鑑</h2>
       <p>點選水果，看看怎麼挑、怎麼保存才好吃。這些都是店裡最常被問到的問題。</p></div>
     <div class="cat-bar reveal">
       <div class="chips" id="chips"></div>
@@ -458,21 +471,9 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-off
   </div>
 </section>
 
-<div class="rule"></div>
-
-<section id="calendar">
-  <div class="wrap">
-    <div class="sh reveal"><span class="no">04</span><span class="en">Season Calendar</span><h2>台灣水果產季月曆</h2>
-      <p>當季的水果最甜、也最實惠。手機上點月份，就能看到那個月有哪些水果。</p></div>
-    <div class="cal reveal" id="cal"></div>
-    <div class="calm reveal" id="calm"></div>
-    <p class="note">※ 產季為台灣一般產期概略，會因品種、產地與當年氣候前後調整；進口水果為主要進口期。</p>
-  </div>
-</section>
-
 <section id="gifts" style="background:var(--paper2)">
   <div class="wrap">
-    <div class="sh reveal"><span class="no">05</span><span class="en">Gift Box</span><h2>送禮禮盒</h2>
+    <div class="sh reveal"><h2>送禮禮盒</h2>
       <p>依當季水果現挑現配。預算、數量、卡片內容都可以討論，年節與中秋請提早預訂。</p></div>
     <div class="gb reveal">
       <div class="gb-form">
@@ -492,7 +493,7 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-off
 
 <section id="delivery">
   <div class="wrap">
-    <div class="sh reveal"><span class="no">06</span><span class="en">Delivery</span><h2>宅配網購</h2>
+    <div class="sh reveal"><h2>宅配網購</h2>
       <p>不在永和也買得到。傳 LINE 告訴我們要什麼，我們挑好、包好，寄到你家或送禮對象手上。</p></div>
     <div class="deliv">
       <ol class="flow reveal">
@@ -510,19 +511,31 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-off
   </div>
 </section>
 
-<div class="rule"></div>
+<section id="calendar">
+  <div class="wrap">
+    <div class="sh reveal"><h2>營業時間與產季</h2></div>
+    <div class="times reveal"><table class="hours" id="hours"></table></div>
+    <div class="sh reveal" style="margin:56px 0 28px"><h3>台灣水果產季月曆</h3>
+      <p style="margin-top:4px">當季的水果最甜、也最實惠。手機上點月份，就能看到那個月有哪些水果。</p></div>
+    <div class="cal reveal" id="cal"></div>
+    <div class="calm reveal" id="calm"></div>
+    <p class="note">※ 產季為台灣一般產期概略，會因品種、產地與當年氣候前後調整；進口水果為主要進口期。</p>
+  </div>
+</section>
 
-<section id="story">
-  <div class="wrap story">
-    <div class="story-art reveal" aria-hidden="true"><span class="v">一顆一顆挑</span><span class="stamp">百香<br>果</span></div>
-    <div class="reveal">
-      <div class="sh" style="margin-bottom:26px"><span class="no">07</span><span class="en">Our Story</span><h2>街角的家庭水果店</h2></div>
-      <p class="body" id="storyText">我們是永和文化路上，一家人一起顧的水果店。熟客愛吃什麼、家裡長輩牙口好不好，我們都記得。買水果不用懂，問我們就好。</p>
-      <div class="prom">
-        <div><b>親自挑貨</b><small>一箱一箱看過，不滿意的不上架。</small></div>
-        <div><b>先試吃</b><small>甜不甜、熟不熟，我們先吃過再推薦。</small></div>
-        <div><b>分熟度裝</b><small>今天吃的、放兩天吃的，幫你分開裝。</small></div>
+<section id="visit">
+  <div class="wrap">
+    <div class="sh reveal"><h2>來店交通</h2></div>
+    <div class="visit">
+      <div class="info reveal">
+        <table>
+          <tr><th>地址</th><td><span id="addr"></span><br><a id="navBtn" target="_blank" rel="noopener" href="#" style="font-size:13px;color:var(--plum);border-bottom:1px solid currentColor">Google 地圖・導航</a></td></tr>
+          <tr><th>電話</th><td><a class="js-tel" href="#visit" id="tel"></a></td></tr>
+          <tr><th>聯絡</th><td class="socials" id="socials"></td></tr>
+          <tr><th>評論</th><td><a class="btn btn-ink btn-sm js-gmaps" target="_blank" rel="noopener" href="#">在 Google 看評論・留下評論</a></td></tr>
+        </table>
       </div>
+      <div class="map reveal" id="map"></div>
     </div>
   </div>
 </section>
@@ -530,10 +543,12 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-off
 <section id="share" class="share">
   <div class="wrap share-grid">
     <div class="reveal">
-      <div class="sh"><span class="no">08</span><span class="en">Share</span><h2>分享給朋友</h2>
-        <p>小店沒有廣告預算，每一次分享都是最大的支持。傳到家族、公司或社區群組，或在 Google 留下一則評論，讓附近的人更容易找到我們。</p></div>
+      <div class="sh"><h2>想吃什麼，傳給我們</h2>
+        <p>挑好放進訂購清單，或直接傳 LINE、打電話。我們確認今天的到貨和價格後回覆你。</p></div>
+      <div class="order-btns"><button class="btn solid" onclick="openCart()">訂購清單 <span class="js-cnt"></span></button><a class="btn js-line" href="#visit">LINE 訂購</a><a class="btn js-tel" href="#visit">撥打電話</a></div>
+      <p class="sub">小店沒有廣告預算，分享到群組或留一則 Google 評論，就是最大的支持。</p>
       <div class="share-btns">
-        <button class="btn solid" id="nativeShare">分享</button>
+        <button class="btn" id="nativeShare">分享</button>
         <a class="btn" id="shareLine" target="_blank" rel="noopener" href="#">LINE</a>
         <a class="btn" id="shareFb" target="_blank" rel="noopener" href="#">Facebook</a>
         <a class="btn js-gmaps" target="_blank" rel="noopener" href="#">★ Google 評論</a>
@@ -544,24 +559,6 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-off
       <div id="qr"></div>
       <small>掃描看今日到貨</small>
       <button class="btn btn-sm" id="dlQr">下載 QR Code</button>
-    </div>
-  </div>
-</section>
-
-<section id="visit">
-  <div class="wrap">
-    <div class="sh reveal"><span class="no">09</span><span class="en">Access</span><h2>來店交通</h2></div>
-    <div class="visit">
-      <div class="info reveal">
-        <table>
-          <tr><th>地址</th><td><span id="addr"></span><br><a class="arrow" id="navBtn" target="_blank" rel="noopener" href="#" style="font-size:13px;color:var(--plum)">Google 地圖・導航&nbsp;</a></td></tr>
-          <tr><th>電話</th><td><a class="js-tel" href="#visit" id="tel"></a></td></tr>
-          <tr><th>營業時間</th><td><table class="hours" id="hours"></table></td></tr>
-          <tr><th>聯絡</th><td class="socials" id="socials"></td></tr>
-          <tr><th>評論</th><td><a class="btn btn-ink btn-sm js-gmaps" target="_blank" rel="noopener" href="#">在 Google 看評論・留下評論</a></td></tr>
-        </table>
-      </div>
-      <div class="map reveal" id="map"></div>
     </div>
   </div>
 </section>
@@ -638,9 +635,9 @@ const STORE = {
   },
   // 禮盒：price 空白會顯示「依時價報價」
   gifts: [
-    {name:'當季鮮果籃', en:'Seasonal Basket', bg:'#e9dcc6', icon:'🧺', desc:'集合本月最好吃的 3～5 種水果，附手寫卡片。', use:'探病・拜訪・伴手禮', size:'依預算搭配', price:''},
-    {name:'精選禮盒', en:'Premium Box', bg:'#e6d2d9', icon:'🎁', desc:'單一品項精選大果，質感提盒，可加緞帶與賀卡。', use:'年節・中秋・謝禮', size:'6～12 入', price:''},
-    {name:'企業・團購', en:'Corporate', bg:'#d8ddcf', icon:'📦', desc:'10 份以上可議價，可代寫卡片、分批配送。', use:'客戶禮・員工福利', size:'10 份起', price:''},
+    {name:'當季鮮果籃', photo:'果籃', desc:'集合本月最好吃的 3～5 種水果，附手寫卡片。', use:'探病・拜訪・伴手禮', size:'依預算搭配', price:''},
+    {name:'精選禮盒', photo:'禮盒', desc:'單一品項精選大果，質感提盒，可加緞帶與賀卡。', use:'年節・中秋・謝禮', size:'6～12 入', price:''},
+    {name:'企業・團購', photo:'多盒裝', desc:'10 份以上可議價，可代寫卡片、分批配送。', use:'客戶禮・員工福利', size:'10 份起', price:''},
   ],
 };
 
@@ -763,12 +760,12 @@ function fillStore() {
     .map(([k,v]) => `<tr><th>${k}</th><td>${v ? esc(v) : pend}</td></tr>`).join('');
 
   // gifts
-  $('#giftList').innerHTML = STORE.gifts.map(g => `<article class="gift reveal">
-    <div class="ph" style="background:${g.bg}"><em>${esc(g.en)}</em>${g.icon}</div>
-    <div class="bd"><h3>${esc(g.name)}</h3><p>${esc(g.desc)}</p>
-    <dl><dt>適合</dt><dd>${esc(g.use)}</dd><dt>內容</dt><dd>${esc(g.size)}</dd></dl>
-    <div class="price">${g.price ? esc(g.price) : '依當季時價報價'}</div>
-    <a class="btn btn-line btn-sm" href="${lineUrl}" ${STORE.lineId?'target="_blank" rel="noopener"':''}><span class="arrow">LINE 預訂&nbsp;</span></a></div></article>`).join('');
+  $('#giftList').innerHTML = '<div class="ghead"><span></span><span>禮盒</span><span>適合</span><span>內容・價格</span><span></span></div>' + STORE.gifts.map(g => `<article class="gift reveal">
+    <div class="slot"><span><b>待補照片</b>${esc(g.photo || g.name)}</span></div>
+    <div><h3>${esc(g.name)}</h3><p>${esc(g.desc)}</p></div>
+    <div class="c"><i>適合：</i>${esc(g.use)}</div>
+    <div class="c"><i>內容：</i>${esc(g.size)}<br><span class="price">${g.price ? esc(g.price) : '依當季時價報價'}</span></div>
+    <a class="btn btn-line btn-sm" href="${lineUrl}" ${STORE.lineId?'target="_blank" rel="noopener"':''}>LINE 預訂</a></article>`).join('');
 
   // structured data
   const ld = {'@context':'https://schema.org','@type':'GroceryStore',name:STORE.name,alternateName:STORE.nameEn,url:PAGE_URL,
@@ -1019,7 +1016,7 @@ function sendOrder() {
   const gm = STORE.googleMaps;
   $('#oDone').innerHTML = `<div class="done"><b>${how === 'line' ? '已開啟 LINE，按送出就完成了' : '訂單內容已複製'}</b>
     <span>${how === 'line' ? '我們確認後會回覆你。' : STORE.phone ? `請打電話 ${esc(STORE.phone)} 或貼到我們的 LINE／臉書私訊。` : '請貼到我們的 LINE 或臉書私訊。'}</span>
-    ${gm ? `<a class="arrow" target="_blank" rel="noopener" href="${esc(gm)}" style="color:var(--plum);font-size:13.5px">喜歡我們嗎？在 Google 留個評論&nbsp;</a>` : ''}</div>`;
+    ${gm ? `<a target="_blank" rel="noopener" href="${esc(gm)}" style="color:var(--plum);font-size:13.5px;border-bottom:1px solid currentColor">喜歡我們嗎？在 Google 留個評論</a>` : ''}</div>`;
 }
 function openCart() { renderCartList(); $('#drawer').classList.add('open'); $('#oDone').innerHTML = ''; }
 function closeCart() { $('#drawer').classList.remove('open'); }
