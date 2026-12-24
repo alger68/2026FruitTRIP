@@ -26,6 +26,8 @@ body{background:var(--paper);color:var(--ink);font-family:'Noto Sans TC',-apple-
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:none;background:none;color:inherit;letter-spacing:inherit}
 img{max-width:100%;display:block}
+p,small,dd,li,h1,h2,h3{text-wrap:pretty}
+.sh p,.hero-copy p{text-wrap:pretty}
 .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 section{padding:104px 0}
 @media(max-width:760px){section{padding:72px 0}}
@@ -124,6 +126,8 @@ nav.scrolled{border-color:var(--line)}
 .card:hover .ph{transform:translateY(-4px)}
 .card .ph span{font-size:68px;filter:saturate(.85) drop-shadow(0 12px 14px rgba(0,0,0,.12))}
 .card .ph span.ch{font-family:var(--serif);font-weight:600;font-size:64px;color:rgba(255,255,255,.92);filter:none}
+.nw{white-space:nowrap}
+@media(max-width:380px){.hero-facts small{font-size:11.5px;letter-spacing:.04em;white-space:nowrap}}
 .card .ph .lbl{font-size:11px;filter:none;line-height:1.7;font-family:inherit;color:var(--paper)}
 .card .ph .lbl.s{color:var(--ink)}
 .card .lbl{position:absolute;left:0;top:14px;background:var(--ink);color:var(--paper);font-size:11px;letter-spacing:.18em;padding:3px 10px}
@@ -444,7 +448,7 @@ select:focus,input:focus,textarea:focus{outline:1px solid var(--ink);outline-off
 <section id="today" class="today">
   <div class="wrap">
     <div class="sh reveal"><h2>今日看板</h2>
-      <p>今天到了什麼、哪個正好吃，都在這裡。加入訂購清單後，一鍵傳 LINE 給我們，到店直接取。</p></div>
+      <p>今天到了什麼、哪個正好吃，都在這裡。加入訂購清單，一鍵傳 LINE，到店直接取。</p></div>
     <div class="board-head reveal"><div class="board-date" id="boardDate"></div><div class="board-note" id="boardNote"></div></div>
     <div class="board reveal" id="board"></div>
     <div class="board-more reveal"><span>沒看到想要的？圖鑑裡每種水果都能加入清單，我們幫你問貨。</span><button class="btn btn-ink btn-sm" onclick="openCart()">查看訂購清單 <span class="js-cnt"></span></button></div>
@@ -784,7 +788,7 @@ function renderNow() {
   $('#factNow').textContent = list.length; $('#factNowLbl').textContent = `${M} 月當季`;
   $('#factAll').textContent = FRUITS.length;
   $('#nowRow').innerHTML = list.map(f => { const s = seasonStage(f);
-    return `<button class="now-item" data-fruit="${esc(f.n)}"><span class="em">${f.e || '<span style="font-family:var(--serif);font-weight:600;color:'+f.c+'">'+esc(f.n[0])+'</span>'}</span><span class="st ${s.k}">${s.t}</span><b>${esc(f.n)}</b><small>${esc(f.o)}</small></button>`; }).join('');
+    return `<button class="now-item" data-fruit="${esc(f.n)}"><span class="em">${f.e || '<span style="font-family:var(--serif);font-weight:600;color:'+f.c+'">'+esc(f.n[0])+'</span>'}</span><span class="st ${s.k}">${s.t}</span><b>${esc(f.n)}</b><small>${f.o.split('・').map(x=>'<span class="nw">'+esc(x)+'</span>').join('・')}</small></button>`; }).join('');
 }
 
 /* catalog */
@@ -798,7 +802,7 @@ function renderGrid() {
   $('#grid').innerHTML = list.length ? list.map(f => { const s = seasonStage(f), feat = STORE.featured.includes(f.n);
     const lbl = feat ? '<span class="lbl">店長推薦</span>' : (s && s.k!=='all') ? `<span class="lbl s">${s.t}</span>` : '';
     return `<button class="card" data-fruit="${esc(f.n)}"><div class="ph" style="${tint(f.c)}">${lbl}${art(f)}</div>
-      <h3>${esc(f.n)}</h3><span class="meta">${esc(f.o)}</span>
+      <h3>${esc(f.n)}</h3><span class="meta">${f.o.split('・').map(x=>'<span class="nw">'+esc(x)+'</span>').join('・')}</span>
       <span class="mini" title="產季">${Array.from({length:12},(_,i)=>`<i class="${i+1===M&&f.m.includes(i+1)?'cur':f.m.includes(i+1)?'on':''}"></i>`).join('')}</span></button>`; }).join('')
     : `<p class="empty">找不到「${esc(q)}」，歡迎直接詢問，說不定店裡有。</p>`;
 }
